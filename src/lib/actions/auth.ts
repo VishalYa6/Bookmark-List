@@ -5,10 +5,12 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export async function signInWithGoogle() {
   const supabase = await createSupabaseServerClient();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:9002';
+  
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: `${new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:9002')}/auth/callback`,
+      redirectTo: `${siteUrl}/auth/callback`,
     },
   });
 
