@@ -14,7 +14,7 @@ export async function signInWithGoogle() {
 
   if (error) {
     console.error('Error signing in with Google:', error);
-    return redirect('/login?error=Could not authenticate user');
+    return redirect(`/login?error=${encodeURIComponent(error.message)}`);
   }
 
   if (data.url) {

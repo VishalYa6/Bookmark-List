@@ -12,8 +12,18 @@ export async function GET(request: Request) {
     if (!error) {
       return NextResponse.redirect(`${origin}${next}`);
     }
+    // Error exchanging code, fall through to redirect with the error.
+    console.error('Error exchanging code for session:', error.message);
+    return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(error.message)}`);
   }
 
+  // An error from the provider may be in the URL query
+  const errorDescription = searchParams.get('error_description');
+  if (errorDescription) {
+    console.error('Error from OAuth provider:', errorDescription);
+    return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(errorDescription)}`);
+  }
+  
   console.error('Error exchanging code for session or no code found');
-  return NextResponse.redirect(`${origin}/login`);
+  return NextResponse.redirect(`${origin}/login?error=Could%20not%20authenticate%20user.`);
 }

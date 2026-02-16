@@ -5,8 +5,10 @@ import LoginButton from '@/components/auth/login-button';
 import { Logo } from '@/components/icons/logo';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import SupabaseConfigError from '@/components/supabase-config-error';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AlertCircle } from 'lucide-react';
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: { error?: string } }) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -27,6 +29,7 @@ export default async function LoginPage() {
   }
 
   const loginHeroImage = PlaceHolderImages.find(img => img.id === 'login-hero');
+  const errorMessage = searchParams.error;
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
@@ -41,6 +44,13 @@ export default async function LoginPage() {
               Your intelligent bookmark manager.
             </p>
           </div>
+          {errorMessage && (
+            <Alert variant="destructive">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Authentication Error</AlertTitle>
+              <AlertDescription>{errorMessage}</AlertDescription>
+            </Alert>
+          )}
           <div className="grid gap-4">
             <LoginButton />
           </div>
