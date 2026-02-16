@@ -15,12 +15,14 @@ export async function signInWithGoogle() {
   });
 
   if (error) {
-    console.error('Error signing in with Google:', error);
+    console.error('Error getting OAuth URL:', error);
     return redirect(`/login?error=${encodeURIComponent(error.message)}`);
   }
 
   if (data.url) {
     redirect(data.url);
+  } else {
+    return redirect('/login?error=Could%20not%20get%20authentication%20URL.');
   }
 }
 
