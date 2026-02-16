@@ -4,8 +4,21 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import LoginButton from '@/components/auth/login-button';
 import { Logo } from '@/components/icons/logo';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import SupabaseConfigError from '@/components/supabase-config-error';
 
 export default async function LoginPage() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (
+    !supabaseUrl ||
+    supabaseUrl.includes('YOUR_SUPABASE_URL') ||
+    !supabaseKey ||
+    supabaseKey.includes('YOUR_SUPABASE_ANON_KEY')
+  ) {
+    return <SupabaseConfigError />;
+  }
+  
   const supabase = await createSupabaseServerClient();
   const { data: { session } } = await supabase.auth.getSession();
 

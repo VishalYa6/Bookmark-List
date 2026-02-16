@@ -57,7 +57,17 @@ const suggestBookmarkDetailsPrompt = ai.definePrompt({
     }),
   },
   output: {schema: SuggestBookmarkDetailsOutputSchema},
-  prompt: `You are an AI assistant tasked with summarizing webpage content to create a bookmark title and description.\n\nGiven the following webpage content, please extract a concise and relevant title and a brief summary or description.\nIf the page content is empty or unhelpful, indicate that.\n\nWebpage Content:\n{{{pageContent}}}\n\nInstructions:\n- Provide a 'title' that is short, descriptive, and accurately reflects the main topic of the page.\n- Provide a 'description' that is a brief summary (1-3 sentences) of the webpage's content, highlighting its key points.\n- The output MUST be valid JSON matching the schema: ${JSON.stringify(SuggestBookmarkDetailsOutputSchema.toJsonSchema())}
+  prompt: `You are an AI assistant tasked with summarizing webpage content to create a bookmark title and description.
+
+Given the following webpage content, please extract a concise and relevant title and a brief summary or description.
+If the page content is empty or unhelpful, indicate that.
+
+Webpage Content:
+{{{pageContent}}}
+
+Instructions:
+- Provide a 'title' that is short, descriptive, and accurately reflects the main topic of the page.
+- Provide a 'description' that is a brief summary (1-3 sentences) of the webpage's content, highlighting its key points.
 `,
 });
 

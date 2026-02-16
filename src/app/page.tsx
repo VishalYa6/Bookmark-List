@@ -4,8 +4,21 @@ import { getBookmarks } from '@/lib/actions/bookmarks';
 import Header from '@/components/dashboard/header';
 import BookmarkList from '@/components/dashboard/bookmark-list';
 import type { Bookmark } from '@/lib/types';
+import SupabaseConfigError from '@/components/supabase-config-error';
 
 export default async function DashboardPage() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (
+    !supabaseUrl ||
+    supabaseUrl.includes('YOUR_SUPABASE_URL') ||
+    !supabaseKey ||
+    supabaseKey.includes('YOUR_SUPABASE_ANON_KEY')
+  ) {
+    return <SupabaseConfigError />;
+  }
+
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
