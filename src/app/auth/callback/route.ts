@@ -4,8 +4,8 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get('code');
-  const error = requestUrl.search_params.get('error');
-  const errorDescription = requestUrl.search_params.get('error_description');
+  const error = requestUrl.searchParams.get('error');
+  const errorDescription = requestUrl.searchParams.get('error_description');
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:9002';
 
