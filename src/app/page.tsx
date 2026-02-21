@@ -29,7 +29,7 @@ export default async function DashboardPage() {
   const { data: bookmarks, error } = await getBookmarks();
 
   if (error) {
-    console.error('Error fetching bookmarks:', error);
+    console.error('Error fetching bookmarks:', error instanceof Error ? error.message : JSON.stringify(error));
     // Optionally render an error state
   }
 
